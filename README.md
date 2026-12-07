@@ -1,50 +1,45 @@
-# AidWise | Web App Preview
+# AidWise Website
 
-AidWise is a first-aid assistance application designed to provide accessible information and step-by-step guidance for common injuries and emergency situations.
+AidWise is a first-aid guide mobile application designed for students, primarily for use within the City College of Tagaytay (CCT). This website serves as the official information and download platform for the application.
 
-This repository contains a sample web-based version of [AidWise](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-), developed for demonstration, testing, and evaluation purposes.
+## Links
 
-## Website
+- [Visit AidWise Website](https://shiruuukawa.github.io/AidWise-WEB-/)
+- [Mobile Application Repository](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-)
 
-Access the AidWise web application here:
+## Website Features
 
-[Open AidWise Web App](https://shiruuukawa.github.io/AidWise-WEB-/)
+- Application overview and interactive previews
+- First-aid guide information
+- Mr. P. Wise AI chatbot overview
+- Campus clinic information and interactive map
+- Android application download section
+- Frequently asked questions
 
-## iPhone Installation
+## Built With
 
-AidWise is available as an installable Web Clip for iPhone testing.
+- HTML5
+- CSS3
+- JavaScript
+- GitHub Pages
 
-[Download AidWise for iPhone](https://github.com/Shiruuukawa/AidWise-WEB-/releases)
+## Project Structure
 
-To install:
+- `index.html` — Main entry point
+- `pages/` — Individual website pages
+- `assets/css/` — Stylesheets
+- `assets/js/` — JavaScript files
+- `assets/img/` — Images and application previews
+- `assets/icons/` — SVG icons
 
-1. Open the Releases page using Safari on your iPhone.
-2. Select the latest available release.
-3. Download the `AidWise-iPhone.mobileconfig` file under Assets.
-4. Open Settings and select Profile Downloaded.
-5. Review the configuration profile and follow the installation instructions.
-6. Once installed, AidWise will appear on your Home Screen.
+## Running Locally
 
-Note: This installation method creates a full-screen web shortcut. It does not install a native iOS application.
+Open the project using VS Code Live Server or another local web server.
 
-## About This Version
+## Disclaimer
 
-This is a sample version of the AidWise application, embedded as a web app for testing purposes only.
+AidWise provides educational first-aid guidance and does not replace professional medical advice, diagnosis, or treatment.
 
-The web version provides a preview of the application's interface, navigation, and selected first-aid features. It allows testers to explore the user experience across desktop and mobile devices without installing the complete Flutter application.
+---
 
-Please note the following:
-
-- This is not the final or official release of AidWise.
-- Some features, content, and functionality are incomplete or subject to change.
-- The web version does not represent the full capabilities of the [original Flutter application](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-).
-- First-aid information is provided for demonstration and educational purposes only. Some content has not undergone professional medical review.
-- This application should not replace professional medical advice or emergency assistance.
-
-## Temporary Repository Notice
-
-This repository is intended for short-term development, testing, and demonstration.
-
-The source files, website, and downloadable test installer are temporary. This repository may be removed or made unavailable once testing is complete.
-
-Thank you for helping us test AidWise.
+© 2026 AidWise. All rights reserved.
