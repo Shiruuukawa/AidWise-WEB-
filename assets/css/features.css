@@ -1,0 +1,6 @@
+.phead{padding-block:clamp(70px,9vw,130px) clamp(30px,4vw,60px);position:relative;overflow:hidden}
+.phead .lead{margin-top:24px}
+.phead .glow{width:900px;height:900px;right:-200px;top:-300px}
+
+.frow{padding-block:clamp(50px,7vw,100px);border-top:1px solid var(--line)}
+.frow .copy .tag{display:inline-block;font:600 14px/1 var(--sans);padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mute);margin-bottom:20px}
