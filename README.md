@@ -1,44 +1,24 @@
-# AidWise Website
+# AidWise | First Aid for Students
 
-AidWise is a first-aid guide mobile application designed for students, primarily for use within the City College of Tagaytay (CCT). This website serves as the official information and download platform for the application.
+AidWise is a first-aid guide mobile application designed to help students respond to common injuries and minor medical situations. The application is primarily intended for use within the City College of Tagaytay (CCT).
 
-## Links
+## Features
 
-- [Visit AidWise Website](https://shiruuukawa.github.io/AidWise-WEB-/)
-- [Mobile Application Repository](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-)
+- Step-by-step first-aid instructions
+- Injury guides organized by body part
+- Mr. P. Wise AI chatbot for first-aid assistance
+- Saved first-aid guides
+- Campus clinic information and location
+- Emergency contact information
 
-## Website Features
+## Official Links
 
-- Application overview and interactive previews
-- First-aid guide information
-- Mr. P. Wise AI chatbot overview
-- Campus clinic information and interactive map
-- Android application download section
-- Frequently asked questions
-
-## Built With
-
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
-
-## Project Structure
-
-- `index.html` — Main entry point
-- `pages/` — Individual website pages
-- `assets/css/` — Stylesheets
-- `assets/js/` — JavaScript files
-- `assets/img/` — Images and application previews
-- `assets/icons/` — SVG icons
-
-## Running Locally
-
-Open the project using VS Code Live Server or another local web server.
+- [AidWise Website](https://shiruuukawa.github.io/AidWise-WEB-/)
+- [AidWise Mobile Application Repository](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-)
 
 ## Disclaimer
 
-AidWise provides educational first-aid guidance and does not replace professional medical advice, diagnosis, or treatment.
+AidWise is intended for educational and basic first-aid assistance only. Students are encouraged to seek proper medical attention from the campus clinic or qualified healthcare professionals when necessary.
 
 ---
 
