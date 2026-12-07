@@ -1,0 +1,166 @@
+@media (max-width: 900px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .wrap {
+        width: calc(100% - 40px);
+    }
+
+    .hero,
+    .split,
+    .dlgrid {
+        grid-template-columns: 1fr;
+        min-width: 0;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .btn,
+    .menu {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+
+    nav.tabs {
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+    }
+
+    .lb {
+        padding: 20px;
+    }
+
+    .lb img {
+        max-width: 100%;
+        max-height: 75vh;
+        max-height: 75dvh;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    .wrap {
+        width: calc(100% - 32px);
+    }
+
+    .hero h1.d1 {
+        font-size: clamp(32px, 9vw, 48px);
+    }
+
+    .d2 {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    .lead {
+        font-size: 17px;
+    }
+
+    .sec {
+        padding-block: 64px;
+    }
+
+    .hero .stage {
+        min-height: 0;
+    }
+
+    .cta {
+        gap: 12px;
+    }
+
+    .pbox {
+        --k: .74;
+    }
+
+    .duo {
+        min-height: 0;
+        padding-block: 24px;
+    }
+
+    .duo .pbox {
+        --k: .56;
+    }
+
+    .val,
+    .val.big {
+        padding: 24px;
+    }
+
+    .qs button {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .toast {
+        max-width: calc(100% - 32px);
+    }
+
+    footer {
+        padding-block: 40px;
+    }
+}
+
+@media (max-width: 360px) {
+    .pbox {
+        --k: .64;
+    }
+
+    .stp .pbox {
+        --k: .78;
+    }
+
+    .duo .pbox {
+        --k: .48;
+    }
+
+    .hero h1.d1 {
+        font-size: 32px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+}
+
+@media (pointer: coarse) {
+    .btn,
+    .menu,
+    .qs button,
+    .c3d.map {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+        transform: scale(.97);
+    }
+
+    .mq:hover .tr {
+        animation-play-state: running;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .wrap {
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .lb img {
+        max-height: 70dvh;
+    }
+}
