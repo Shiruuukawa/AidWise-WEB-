@@ -1,19 +1,19 @@
-async function init(){
-  const pages=await Promise.all(TABS.map(async name=>{
-    const response=await fetch(`pages/${name}.html`);
-    if(!response.ok)throw new Error(`Unable to load ${name}`);
+async function init() {
+  const pages = await Promise.all(TABS.map(async name => {
+    const response = await fetch(`pages/${name}.html`);
+    if (!response.ok) throw new Error(`Unable to load ${name}`);
     return response.text();
   }));
-  $('#page-content').innerHTML=pages.join('\n');
+  $('#page-content').innerHTML = pages.join('\n');
   $$('.pbox').forEach(buildPhone);
-  hero=$('#v-home .pbox[data-cards]');
+  hero = $('#v-home .pbox[data-cards]');
   bindExplode();
   initHome();
   initMap();
   initDownload();
   initNavigation();
 }
-init().catch(error=>{
+init().catch(error => {
   console.error(error);
-  $('#page-content').textContent='Unable to load the website. Open this project through a local web server.';
+  $('#page-content').textContent = 'Unable to load the website. Open this project through a local web server.';
 });
