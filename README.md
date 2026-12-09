@@ -1,25 +1,32 @@
-# AidWise | First Aid for Students
+<h1 align="center">AidWise</h1>
 
-AidWise is a first-aid guide mobile application designed to help students respond to common injuries and minor medical situations. The application is primarily intended for use within the City College of Tagaytay (CCT).
+<p align="center"><strong>First-aid guidance for everyday student life.</strong> </p>
+
+<p align="center">   <strong>The official website of AidWise, a first-aid mobile application designed for the City College of Tagaytay (CCT) community.</strong> </p>
+
+## Links
+
+- [Official Website](https://shiruuukawa.github.io/AidWise-WEB-/)
+- [AidWise](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-)
 
 ## Features
 
-- Step-by-step first-aid instructions
-- Injury guides organized by body part
-- Mr. P. Wise AI chatbot for first-aid assistance
-- Saved first-aid guides
-- Campus clinic information and location
-- Emergency contact information
+- Responsive desktop, tablet, and mobile layouts
+- Interactive 3D application previews
+- Smooth animations and page transitions
+- Device motion support
+- Direct Android application download
 
-## Official Links
+## Technologies
 
-- [AidWise Website](https://shiruuukawa.github.io/AidWise-WEB-/)
-- [AidWise Mobile Application Repository](https://github.com/Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-)
+HTML5 · CSS3 · JavaScript · GitHub Pages
 
 ## Disclaimer
 
-AidWise is intended for educational and basic first-aid assistance only. Students are encouraged to seek proper medical attention from the campus clinic or qualified healthcare professionals when necessary.
+AidWise provides educational first-aid guidance and does not replace professional medical advice or treatment.
 
 ---
 
-© 2026 AidWise. All rights reserved.
+<p align="center">
+&#x20; © 2026 AidWise. All rights reserved.
+</p>
