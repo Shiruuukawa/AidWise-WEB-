@@ -1,6 +1,7 @@
 function initHome() {
-  follow($('#heroTilt'), $('#heroStage'), -16, 3, true);
-  follow($('#clinicTilt'), $('#clinicStage'), 12, 2, false);
+  bindPhoneMotion();
+  initFilm();
+  bindTeamMotion();
 
 
   $$('[data-mq]').forEach(tr => {
@@ -13,8 +14,8 @@ function initHome() {
 
 
   (function () {
-    const box = $('#v-home .pbox[data-phone="chatdemo"]'), lays = box._lays, btns = $$('#qs button');
-    const END = [0, 575, 600, 640]; let cur = 0, timers = [], auto = true, visible = false;
+    const box = $('#v-features .pbox[data-phone="chatdemo"]'), lays = box._lays, btns = $$('#qs button');
+    const END = [0, 555, 585, 610]; let cur = 0, timers = [], auto = true, visible = false;
     const clip = (l, y) => { l._top.style.clipPath = `inset(0 0 ${Math.max(0, l._H - y)}px 0)`; };
     function show(i, user) {
       timers.forEach(clearTimeout); timers = [];
@@ -22,7 +23,7 @@ function initHome() {
       btns.forEach((b, k) => b.setAttribute('aria-pressed', k + 1 === i ? 'true' : 'false'));
       cur = i; if (!i) return; const l = lays[i];
       if (reduce) { clip(l, END[i]); return; }
-      l._top.style.transition = 'none'; clip(l, 150); void l._top.offsetWidth; l._top.style.transition = '';
+      l._top.style.transition = 'none'; clip(l, 147); void l._top.offsetWidth; l._top.style.transition = '';
       timers.push(setTimeout(() => clip(l, 245), 250));
       timers.push(setTimeout(() => clip(l, END[i]), 1300));
     }
@@ -32,8 +33,9 @@ function initHome() {
   })();
 
 
-  $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  $('#toTop').addEventListener('click', () => document.documentElement.classList.contains('features-snap') ? scrollFeatureTo(0) : scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
 
 
 }
+

@@ -1,4 +1,6 @@
-const DOWNLOAD_URL = '';
+const RELEASE_REPO = 'Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-';
+const RELEASE_URL = `https://github.com/${RELEASE_REPO}/releases/latest`;
+const RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`;
 const IMG = {
   "home": "assets/img/app/home.webp",
   "body": "assets/img/app/body.webp",
@@ -12,9 +14,9 @@ const IMG = {
   "splash": "assets/img/app/splash.webp",
   "settings": "assets/img/app/settings.webp",
   "welcomescr": "assets/img/app/welcomescr.webp",
-  "mapbig": "assets/img/maps/campus-map.webp"
+  "mapbig": "assets/img/maps/campus-map.png"
 };
-const DIM = { "home": [390, 900], "body": [421, 900], "types": [390, 916], "welcome": [390, 844], "sprain": [390, 844], "nose": [390, 844], "med": [390, 844], "emergency": [390, 962], "clinic": [390, 1222], "splash": [390, 900], "settings": [390, 900], "welcomescr": [390, 900] };
+const DIM = Object.fromEntries(Object.keys(IMG).filter(name => name !== "mapbig").map(name => [name, [390, 840]]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const mk = (cls, html, tag = 'div') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };

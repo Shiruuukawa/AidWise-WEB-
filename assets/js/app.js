@@ -6,7 +6,7 @@ async function init() {
   }));
   $('#page-content').innerHTML = pages.join('\n');
   $$('.pbox').forEach(buildPhone);
-  hero = $('#v-home .pbox[data-cards]');
+  hero = $('#v-home .pbox[data-cards="home"]');
   bindExplode();
   initHome();
   initMap();
