@@ -1,0 +1,493 @@
+/* Keep desktop effects intact. Pause offscreen animation on every layout. */
+.pbox,
+.glow,
+.mq .tr,
+.ring,
+.ecg path,
+#v-about .team-motion,
+.team-preview-float {
+  animation-play-state: paused;
+}
+
+.perf-visible .pbox,
+.perf-visible .glow,
+.perf-visible .mq .tr,
+.perf-visible .ring,
+.perf-visible .ecg path,
+#v-about .perf-visible .team-motion,
+.team-preview.visible .team-preview-float {
+  animation-play-state: running;
+}
+
+.perf-hidden .pbox,
+.perf-hidden .glow,
+.perf-hidden .mq .tr,
+.perf-hidden .ring,
+.perf-hidden .ecg path,
+.perf-hidden #v-about .team-motion,
+.perf-hidden .team-preview-float {
+  animation-play-state: paused !important;
+}
+
+html[data-performance="full"] .tilt {
+  transition: transform .16s ease-out;
+}
+
+@media (max-width: 1100px) {
+
+  /* Keep costly effects away from scrolling and live 3D content. */
+  body {
+    animation: none;
+    background-position: 0% 15%, 100% 75%, 0 0;
+    background-size: auto;
+  }
+
+  header.top {
+    background: #08080b;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .lb,
+  .trailer-sound {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .view.on {
+    animation: none;
+  }
+
+  @keyframes panel-intro {
+    from {
+      opacity: .45;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes blurin {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .feature-panel.feature-soft>.wrap,
+  #v-features .feature-panel.feature-soft>.wrap,
+  #v-home .home-close.feature-soft>.band .wrap,
+  .home-film.feature-soft .film-viewport,
+  .about-intro.feature-soft .phead>.wrap {
+    filter: none !important;
+    opacity: .85;
+  }
+
+  .feature-panel>.wrap,
+  .film-viewport {
+    transition: opacity .25s ease;
+  }
+
+  .feature-panel.panel-enter>.wrap {
+    animation-duration: .4s;
+  }
+
+  .home-film.feature-soft .film-viewport {
+    opacity: 1;
+  }
+
+  .pbox,
+  .tilt,
+  .lb img,
+  .team-preview-content {
+    will-change: auto;
+  }
+
+  .glare {
+    animation: none;
+    background: linear-gradient(112deg, transparent 35%, #ffffff08 50%, transparent 65%);
+  }
+
+  .frame {
+    box-shadow: inset 0 0 0 2px #73737b, 0 0 0 1px #050505, 0 18px 38px #0009, 0 0 32px #e23a4020;
+  }
+
+  .c3d {
+    transition: transform .85s var(--ease), opacity .25s;
+  }
+
+  .explode .c3d {
+    box-shadow: 0 12px 25px #0009, 0 0 0 1px #ffffff29;
+  }
+
+  .emerg {
+    animation: none;
+    background-size: auto;
+  }
+
+  .ecg path,
+  .band .brandmark {
+    filter: none;
+  }
+
+  #v-about .team-preview-open .team-motion,
+  #v-about .team-preview-open .avatar-hover .team-motion {
+    filter: none;
+    opacity: .38;
+  }
+
+  #v-about .team-members .team-motion {
+    transition: opacity .25s ease;
+  }
+
+  .tilt {
+    transition: transform .16s ease-out;
+  }
+
+  /* A stable viewport avoids resizing the entire layout as mobile browser bars move. */
+  @media (any-pointer: coarse) and (any-hover: none) {
+    .film-viewport {
+      height: var(--panel-height);
+    }
+
+    #v-home .home-film {
+      min-height: var(--panel-height);
+    }
+  }
+
+  /* Lite graphics: no continuously animated layers or nested 3D composition. */
+  html[data-performance="lite"] .stage {
+    perspective: none;
+  }
+
+  html[data-performance="lite"] .tilt,
+  html[data-performance="lite"] .pbox,
+  html[data-performance="lite"] .phone,
+  html[data-performance="lite"] .shake-shell,
+  html[data-performance="lite"] .c3d {
+    transform-style: flat;
+  }
+
+  html[data-performance="lite"] .tilt {
+    transform: none !important;
+  }
+
+  html[data-performance="lite"] .pbox,
+  html[data-performance="lite"] .glow,
+  html[data-performance="lite"] .ring,
+  html[data-performance="lite"] .ecg path,
+  html[data-performance="lite"] #v-about .team-motion,
+  html[data-performance="lite"] .team-preview-float {
+    animation: none !important;
+  }
+
+  html[data-performance="lite"] .glow {
+    opacity: .66;
+    scale: none;
+  }
+
+  html[data-performance="lite"] .ring {
+    display: none;
+  }
+
+  html[data-performance="lite"] .ecg path {
+    stroke-dashoffset: 0;
+    opacity: .65;
+  }
+
+  html[data-performance="lite"] .pbox[data-cards] .c3d {
+    transition: transform .75s var(--ease), opacity .25s;
+    pointer-events: none;
+  }
+
+  html[data-performance="lite"] .pbox[data-cards].explode .c3d {
+    transform: translate(calc(var(--dx) * .42), calc(var(--dy) * .65)) scale(calc(var(--sc) * .92));
+    box-shadow: 0 9px 20px #0008, 0 0 0 1px #ffffff29;
+  }
+
+  html[data-performance="lite"] .pbox[data-cards].explode .c3d.map {
+    pointer-events: auto;
+  }
+
+  html[data-performance="lite"] .pbox[data-cards].explode .dim {
+    opacity: .38;
+  }
+
+  html[data-performance="lite"] .frame {
+    box-shadow: inset 0 0 0 2px #73737b, 0 6px 16px #0008;
+  }
+
+  html[data-performance="lite"] .feature-panel.feature-soft>.wrap,
+  html[data-performance="lite"] #v-features .feature-panel.feature-soft>.wrap,
+  html[data-performance="lite"] #v-home .home-close.feature-soft>.band .wrap,
+  html[data-performance="lite"] .about-intro.feature-soft .phead>.wrap {
+    opacity: 1;
+  }
+
+  html[data-performance="lite"] .team-preview-content {
+    transform: scale(.85);
+  }
+
+  html[data-performance="lite"] .team-preview.visible .team-preview-content {
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .feature-panel.feature-soft>.wrap,
+    #v-features .feature-panel.feature-soft>.wrap {
+      opacity: 1;
+    }
+  }
+
+  /* Opacity on a 3D ancestor also flattens its children; animate text only. */
+  .feature-panel.panel-enter>.wrap,
+  .feature-panel.feature-soft>.wrap,
+  #v-features .feature-panel.feature-soft>.wrap,
+  #v-home .home-close.feature-soft>.band .wrap,
+  #v-home .home-close.panel-enter>.band .wrap,
+  .about-intro.feature-soft .phead>.wrap,
+  .about-intro.panel-enter .phead>.wrap {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .feature-panel.feature-soft .copy {
+    opacity: .85;
+    transition: opacity .2s;
+  }
+
+  html[data-performance="lite"] .feature-panel.feature-soft .copy {
+    opacity: 1;
+  }
+
+  html[data-performance="lite"] .mq {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  html[data-performance="lite"] .mq .tr {
+    width: max-content;
+    padding-right: 24px;
+    gap: 24px;
+    flex-wrap: nowrap;
+    animation-duration: 65s;
+  }
+
+  html[data-performance="lite"] .mq.rev .tr {
+    animation-duration: 80s;
+  }
+
+  html[data-performance="lite"] .mq span {
+    font-size: clamp(24px, 5vw, 42px);
+  }
+
+  html[data-performance="lite"] .mq.small span {
+    font-size: clamp(17px, 3.6vw, 29px);
+  }
+
+  html[data-performance="lite"] .mq .tr svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .motion-access {
+    display: none !important;
+  }
+
+  .team-preview {
+    display: none !important;
+  }
+
+  #v-about .team-preview-open .team-motion {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Animate only visible content, without filtering the phone's 3D ancestors. */
+.view .intro-target {
+  animation: none;
+}
+
+.view .intro-target.intro-visible {
+  animation: content-intro .95s var(--ease) var(--intro-delay, 0ms) backwards;
+}
+
+@keyframes content-intro {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+html[data-performance="lite"] .view .intro-target.intro-visible {
+  animation-name: content-intro-lite;
+  animation-duration: .72s;
+}
+
+@keyframes content-intro-lite {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The strip is independent of the rest of its section and pauses offscreen. */
+.mqs:not(.perf-visible) .mq .tr {
+  animation-play-state: paused;
+}
+
+.mqs.perf-visible .mq .tr {
+  animation-play-state: running;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mqs.perf-visible .mq:hover .tr {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view .intro-target.intro-visible {
+    animation: none !important;
+  }
+
+  html .mq .tr,
+  html[data-performance="lite"] .mq .tr {
+    width: 100%;
+    padding: 0 16px;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none !important;
+    transform: none;
+  }
+
+  html .mq .tr svg:last-child {
+    display: none;
+  }
+}
+
+
+@media (max-width: 1100px) {
+  html[data-performance="lite"] .phone .frame {
+    z-index: 0;
+    isolation: isolate;
+  }
+
+  html[data-performance="lite"] .phone .screen {
+    isolation: isolate;
+  }
+
+  html[data-performance="lite"] .phone .c3d {
+    z-index: 10;
+    isolation: isolate;
+    background: #fff;
+  }
+
+  html[data-performance="lite"] .phone .c3d img {
+    opacity: 1;
+    filter: none;
+  }
+
+  html[data-performance="lite"] .pbox[data-cards].explode .c3d {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * .42), calc(var(--dy) * .65)) scale(calc(var(--sc) * .92));
+  }
+
+  html[data-performance="lite"] .pbox[data-cards].explode .dim {
+    opacity: .38;
+  }
+}
+
+@media (max-width: 1100px) {
+  html[data-performance="lite"] #v-home .home-hero .pbox[data-cards="home"] {
+    transform: translateX(14%) rotateY(-14deg) rotateX(2deg);
+    transform-style: preserve-3d;
+    margin-bottom: calc(140px * var(--s, 1) * var(--k));
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .phone .glare {
+    display: none;
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .pbox[data-cards="home"] .c3d {
+    transition: transform .7s var(--ease), opacity .28s ease;
+    transform: translate(0, 0) scale(1);
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .pbox[data-cards="home"].explode .c3d {
+    transform: translate(var(--mobile-x), var(--mobile-y)) scale(var(--mobile-scale));
+    box-shadow: 0 10px 22px #0008, 0 0 0 1px #ffffff24;
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .phone .c3d:nth-last-child(3) {
+    --mobile-x: 20px;
+    --mobile-y: -136px;
+    --mobile-scale: 1.43;
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .phone .c3d:nth-last-child(2) {
+    --mobile-x: -189px;
+    --mobile-y: 57px;
+    --mobile-scale: 1.24;
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .phone .c3d:last-child {
+    --mobile-x: -46px;
+    --mobile-y: 189px;
+    --mobile-scale: 1.45;
+  }
+
+  html[data-performance="lite"] #v-home .home-hero .pbox[data-cards="home"].explode .dim {
+    opacity: .78;
+  }
+
+  @media (min-width: 701px) and (orientation: landscape) {
+    #v-home .home-hero .pbox[data-cards="home"] {
+      --k: min(var(--compact-hero, .54), .65);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    html[data-performance="lite"] #v-home .home-hero .pbox[data-cards="home"] .c3d,
+    html[data-performance="lite"] #v-home .home-hero .pbox[data-cards="home"] .dim {
+      transition: none;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  #v-home .home-hero .copy {
+    text-align: center;
+  }
+
+  #v-home .home-hero .lead,
+  #v-home .home-hero .fine {
+    margin-inline: auto;
+  }
+
+  #v-home .home-hero .cta {
+    justify-content: center;
+  }
+}
