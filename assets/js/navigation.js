@@ -11,7 +11,7 @@ function route() {
   activePanel = null; emergencyReady = true;
   stopFilm();
   document.documentElement.classList.remove('features-snap');
-  scrollTo({ top: 0, behavior: 'instant' });
+  scrollTo({ top: 0, behavior: 'auto' });
   syncDesktopIsland();
   updateFeatureViewport(h);
   requestAnimationFrame(() => { fitFeatureGuide(); updateFeatureFocus(); updateTabIndicator(); });
@@ -29,8 +29,11 @@ function syncHeaderDownload() {
 function syncDesktopIsland() {
   const header = $('.top');
   const compact = header.classList.contains('island-compact');
-  const next = scrollY > (compact ? 2 : 12);
-  if (compact !== next) header.classList.toggle('island-compact', next);
+  const next = Math.max(0, scrollY) > (compact ? 2 : 12);
+  if (compact !== next) {
+    header.classList.toggle('island-compact', next);
+    requestAnimationFrame(updateTabIndicator);
+  }
 }
 function resetMenuCloseTimer() {
   clearTimeout(menuCloseTimer);
@@ -48,13 +51,28 @@ function initNavigation() {
   menu.addEventListener('click', () => setMenuOpen(!tabs.classList.contains('open')));
   initTabDrag();
   syncMenuAccess();
-  mobileTabDrag.addEventListener('change', () => { syncMenuAccess(); resetMenuCloseTimer(); });
+  watchMedia(mobileTabDrag, () => { syncMenuAccess(); resetMenuCloseTimer(); });
   tabs.addEventListener('pointerdown', resetMenuCloseTimer);
   tabs.addEventListener('click', resetMenuCloseTimer);
   tabs.addEventListener('keydown', resetMenuCloseTimer);
   route();
   addEventListener('hashchange', route);
+  if (typeof ResizeObserver === 'function') {
+    const navObserver = new ResizeObserver(() => updateTabIndicator());
+    navObserver.observe(tabs);
+  }
+  $('.top').addEventListener('transitionend', updateTabIndicator);
+  addEventListener('pageshow', () => { syncDesktopIsland(); updateTabIndicator(); queueFeatureFocus(); });
+  if (appleMobile && window.visualViewport) {
+    let viewportTimer;
+    window.visualViewport.addEventListener('resize', () => {
+      clearTimeout(viewportTimer);
+      if (!featureScrolling) clearTimeout(featureSnapTimer);
+      viewportTimer = setTimeout(() => { queueFeatureFocus(); updateTabIndicator(); }, 280);
+    }, { passive: true });
+  }
   let resizeTimer, lastWidth = innerWidth;
+  addEventListener('orientationchange', () => { clearTimeout(featureSnapTimer); cancelFeatureScroll(); setTimeout(() => { updateFeatureViewport(); updateFeatureFocus(); updateTabIndicator(); }, 350); });
   addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
@@ -63,7 +81,7 @@ function initNavigation() {
     }, 120);
   });
   if (document.fonts) document.fonts.ready.then(() => { updateFeatureViewport(); fitFeatureGuide(); updateFeatureFocus(); updateTabIndicator(); });
-  desktopIsland.addEventListener('change', () => { syncHeaderDownload(); syncDesktopIsland(); });
+  watchMedia(desktopIsland, () => { syncHeaderDownload(); syncDesktopIsland(); });
   addEventListener('scroll', () => { syncDesktopIsland(); queueFeatureFocus(); queueFeatureSnap(); }, { passive: true });
   addEventListener('scrollend', () => { if (nativeScrolling) { clearTimeout(nativeScrollTimer); nativeScrolling = featureScrolling = false; queueFeatureFocus(); } });
   addEventListener('wheel', cancelFeatureScroll, { passive: true });
@@ -87,8 +105,15 @@ function setMenuOpen(open) {
 function syncMenuAccess() {
   const mobile = mobileTabDrag.matches;
   const open = tabs.classList.contains('open');
+  const brand = menu.closest('.bar').querySelector('.brand');
   tabs.inert = mobile && !open;
-  menu.closest('.bar').querySelector('.brand').inert = mobile && open;
+  brand.inert = mobile && open;
+  if (mobile && !open) tabs.setAttribute('aria-hidden', 'true');
+  else tabs.removeAttribute('aria-hidden');
+  if (!('inert' in HTMLElement.prototype)) {
+    $$('a[data-tab]', tabs).forEach(a => { a.tabIndex = mobile && !open ? -1 : 0; });
+    brand.tabIndex = mobile && open ? -1 : 0;
+  }
 }
 const featureDesktop = matchMedia('(min-width:1101px) and (min-height:600px)');
 let featureFrame = 0, focusTimer = 0;
@@ -99,16 +124,19 @@ function cancelFeatureScroll() {
   clearTimeout(featureSnapTimer);
   cancelAnimationFrame(featureScrollFrame);
   clearTimeout(nativeScrollTimer);
-  if (nativeScrolling) { nativeScrolling = false; scrollTo({ top: scrollY, behavior: 'instant' }); }
+  if (nativeScrolling) { nativeScrolling = false; scrollTo({ top: Math.max(0, scrollY), behavior: 'auto' }); }
   featureScrolling = false;
 }
 function scrollFeatureTo(target) {
   cancelFeatureScroll();
   target = Math.max(0, Math.min(target, document.documentElement.scrollHeight - innerHeight));
   const start = scrollY, distance = target - start;
-  if (reduce || Math.abs(distance) < 2) { scrollTo({ top: target, behavior: 'instant' }); return; }
+  if (reduce || Math.abs(distance) < 2) { scrollTo({ top: target, behavior: 'auto' }); return; }
   if (liteGraphics) {
     featureScrolling = nativeScrolling = true;
+    if (!('scrollBehavior' in document.documentElement.style)) {
+      scrollTo(0, target); nativeScrolling = featureScrolling = false; queueFeatureFocus(); return;
+    }
     scrollTo({ top: target, behavior: 'smooth' });
     nativeScrollTimer = setTimeout(() => { nativeScrolling = featureScrolling = false; queueFeatureFocus(); }, 1100);
     return;
@@ -120,7 +148,7 @@ function scrollFeatureTo(target) {
     if (started === undefined) started = now;
     const t = Math.min(1, (now - started) / duration);
     const eased = t * t * t * (t * (6 * t - 15) + 10);
-    scrollTo({ top: start + distance * eased, behavior: 'instant' });
+    scrollTo({ top: start + distance * eased, behavior: 'auto' });
     if (t < 1) featureScrollFrame = requestAnimationFrame(step);
     else { featureScrolling = false; featureScrollFrame = 0; }
   }
@@ -128,25 +156,26 @@ function scrollFeatureTo(target) {
 }
 function queueFeatureSnap() {
   clearTimeout(featureSnapTimer);
-  if (featureScrolling || touchingPage || !document.documentElement.classList.contains('features-snap')) return;
+  if (featureScrolling || touchingPage || viewportZoomed() || !document.documentElement.classList.contains('features-snap')) return;
   featureSnapTimer = setTimeout(() => {
-    if (featureScrolling || touchingPage || !document.documentElement.classList.contains('features-snap') || $('#lb').classList.contains('on')) return;
+    if (featureScrolling || touchingPage || viewportZoomed() || scrollY < 0 || !document.documentElement.classList.contains('features-snap') || $('#lb').classList.contains('on')) return;
     const header = $('.top').getBoundingClientRect().bottom;
-    const viewport = innerHeight - header;
+    const bottom = viewportBottom();
+    const viewport = Math.max(1, bottom - header);
     const panels = $$('.view.on .feature-panel');
-    const visible = el => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(header, r.top)); };
+    const visible = el => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(viewportBottom(), r.bottom) - Math.max(header, r.top)); };
     if (!panels.length) return;
     const best = panels.reduce((a, b) => visible(b) > visible(a) ? b : a);
     if (visible(best) < viewport * .5 || visible($('footer')) >= visible(best)) return;
     const rect = best.getBoundingClientRect();
     if (rect.height > viewport + 8) {
       // Allow natural scrolling within longer sections, without trapping the reader.
-      if (rect.top <= header + 4 && rect.bottom >= innerHeight - 4) return;
+      if (rect.top <= header + 4 && rect.bottom >= bottom - 4) return;
       if (rect.top < header && rect.bottom > header + viewport * .5) return;
     }
     const target = scrollY + rect.top - header;
     if (Math.abs(target - scrollY) > 2) scrollFeatureTo(target);
-  }, 190);
+  }, appleMobile ? 340 : 190);
 }
 function stableViewportHeight() {
   if (!CSS.supports('height', '100svh')) return innerHeight;
@@ -157,7 +186,7 @@ function stableViewportHeight() {
 function updateFeatureViewport(tab = document.body.dataset.tab || 'home') {
   const root = document.documentElement;
   const header = $('.top').getBoundingClientRect().bottom;
-  const h = Math.max(180, (touchOnly ? stableViewportHeight() : innerHeight) - header);
+  const h = Math.max(180, ((touchOnly || appleMobile) ? stableViewportHeight() : innerHeight) - header);
   root.style.setProperty('--panel-height', `${h}px`);
   const portrait = innerHeight >= innerWidth;
   const w = innerWidth - (innerWidth <= 700 ? 32 : 48);
@@ -189,8 +218,8 @@ function updateFeatureFocus() {
   const snap = document.documentElement.classList.contains('features-snap');
   const header = $('.top').getBoundingClientRect().bottom;
   let best = null, max = 0;
-  const visible = panels.map(p => { const r = p.getBoundingClientRect(); const v = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(header, r.top)); if (v > max) { max = v; best = p; } return [p, v, r.height]; });
-  const viewport = innerHeight - header;
+  const visible = panels.map(p => { const r = p.getBoundingClientRect(); const v = Math.max(0, Math.min(viewportBottom(), r.bottom) - Math.max(header, r.top)); if (v > max) { max = v; best = p; } return [p, v, r.height]; });
+  const viewport = Math.max(1, viewportBottom() - header);
   const bestHeight = visible.find(([p]) => p === best)?.[2] || viewport;
   const emergency = panels.find(p => p.classList.contains('emerg'));
   const emergencyMeasure = visible.find(([p]) => p === emergency);
@@ -261,7 +290,9 @@ function initTabDrag() {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
       d.moving = true;
       tabs.classList.add('tab-dragging');
-      tabs.setPointerCapture(e.pointerId);
+      if (typeof tabs.setPointerCapture === 'function') {
+        try { tabs.setPointerCapture(e.pointerId); } catch (_) { }
+      }
     }
     if (e.cancelable) e.preventDefault();
     const stops = d.links.map(a => ({ a, center: a.offsetLeft + a.offsetWidth / 2, width: a.offsetWidth }));
@@ -290,7 +321,7 @@ function initTabDrag() {
     }
   }, true);
   tabs.addEventListener('dragstart', e => e.preventDefault());
-  mobileTabDrag.addEventListener('change', () => finishTabDrag(false));
+  watchMedia(mobileTabDrag, () => finishTabDrag(false));
   addEventListener('blur', () => finishTabDrag(false));
 }
 
@@ -310,7 +341,9 @@ function finishTabDrag(commit) {
   }
   tabs.classList.remove('tab-dragging');
   d.links.forEach(a => a.classList.remove('drag-target'));
-  if (tabs.hasPointerCapture(d.id)) tabs.releasePointerCapture(d.id);
+  if (typeof tabs.hasPointerCapture === 'function' && tabs.hasPointerCapture(d.id)) {
+    try { tabs.releasePointerCapture(d.id); } catch (_) { }
+  }
   if (!d.moving) return;
   suppressTabClick = true;
   if (target) {

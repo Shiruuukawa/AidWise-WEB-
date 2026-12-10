@@ -6,7 +6,7 @@ function syncGraphicsMode() {
   document.documentElement.dataset.performance = liteGraphics ? 'lite' : 'full';
 }
 syncGraphicsMode();
-mobileLayout.addEventListener('change', syncGraphicsMode);
+watchMedia(mobileLayout, syncGraphicsMode);
 function initPerformance() {
   const root = document.documentElement;
   const syncVisibility = () => root.classList.toggle('perf-hidden', document.hidden);

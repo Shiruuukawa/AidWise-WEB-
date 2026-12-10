@@ -22,8 +22,13 @@
   </section>
   <section class="feature-panel home-film" id="homeFilm" aria-label="AidWise trailer">
     <div class="film-viewport" id="filmViewport">
-      <video id="homeTrailer" src="assets/video/AidWise.mp4" muted playsinline preload="none"
+      <video id="homeTrailer" src="assets/video/AidWise.mp4" muted playsinline webkit-playsinline preload="none"
         aria-label="AidWise application trailer"></video>
+      <button type="button" class="trailer-play" id="trailerPlay" aria-label="Play trailer" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
       <button type="button" class="trailer-sound" id="trailerSound" aria-label="Unmute trailer" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">

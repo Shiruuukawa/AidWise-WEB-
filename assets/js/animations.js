@@ -79,7 +79,7 @@ function bindPhoneMotion() {
   addEventListener('hashchange', reset);
   addEventListener('orientationchange', reset);
   document.addEventListener('visibilitychange', reset);
-  mobileLayout.addEventListener('change', () => {
+  watchMedia(mobileLayout, () => {
     cancelAnimationFrame(frame); frame = 0;
     for (const o of phones) o.t.style.removeProperty('transform');
     reset();
@@ -184,7 +184,7 @@ function bindTeamMotion() {
   window.addEventListener('hashchange', reset);
   window.addEventListener('scroll', reset, { passive: true });
   window.addEventListener('resize', reset);
-  mobileLayout.addEventListener('change', reset);
-  matchMedia('(any-hover:hover) and (any-pointer:fine)').addEventListener('change', reset);
+  watchMedia(mobileLayout, reset);
+  watchMedia(matchMedia('(any-hover:hover) and (any-pointer:fine)'), reset);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') reset(); });
 }

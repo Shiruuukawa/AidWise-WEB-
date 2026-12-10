@@ -1,0 +1,164 @@
+/* The play fallback is only shown when playback needs a user gesture. */
+.trailer-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+  background: #18181cdd;
+  color: #fff;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.trailer-play[hidden] {
+  display: none;
+}
+
+.trailer-play svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (max-width: 1100px) {
+  html.apple-mobile {
+    overflow-x: clip;
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.apple-mobile body {
+    overflow-x: visible;
+  }
+
+  html.apple-mobile main {
+    overflow-x: hidden;
+  }
+
+  @supports (overflow: clip) {
+    html.apple-mobile main {
+      overflow-x: clip;
+    }
+  }
+
+  html.apple-mobile header.top {
+    top: env(safe-area-inset-top, 0px);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+  }
+
+  html.apple-mobile .top .bar,
+  html.apple-mobile main .wrap,
+  html.apple-mobile footer .wrap {
+    max-width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+
+  html.apple-mobile .film-viewport {
+    height: var(--panel-height, calc(100vh - 69px));
+    min-height: 1px;
+    filter: none !important;
+  }
+
+  html.apple-mobile .trailer-sound {
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.apple-mobile .trailer-sound:hover {
+    transform: none;
+  }
+
+  html.apple-mobile .lb {
+    padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html.apple-mobile .lb img {
+    max-width: 100%;
+    max-height: 75vh;
+    max-height: 75svh;
+    box-shadow: none;
+    will-change: auto;
+  }
+
+  html.apple-mobile .phone,
+  html.apple-mobile .pbox,
+  html.apple-mobile .phone .frame,
+  html.apple-mobile .phone .screen,
+  html.apple-mobile .phone .c3d {
+    transform-style: flat !important;
+    -webkit-transform-style: flat !important;
+    will-change: auto;
+  }
+
+  html.apple-mobile .phone .frame {
+    z-index: 0;
+  }
+
+  html.apple-mobile .phone .screen {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  html.apple-mobile .phone .c3d {
+    z-index: 10;
+    background: white;
+  }
+
+  html.apple-mobile .phone .c3d img {
+    opacity: 1;
+    filter: none;
+  }
+
+  html.apple-mobile #v-home .home-hero .pbox[data-cards="home"] {
+    transform: perspective(1200px) translateX(14%) rotateY(-14deg) rotateX(2deg);
+  }
+
+  html.apple-mobile .top .bar>.tabs a {
+    -webkit-touch-callout: none;
+  }
+
+  html.apple-mobile .top .bar>.tabs:not(.tab-dragging) a:not([aria-current="page"]) {
+    color: var(--mute);
+  }
+
+  html.apple-mobile .top .bar>.tabs:not(.tab-dragging) a[aria-current="page"] {
+    color: #fff;
+  }
+}
+
+@media (max-width: 900px) {
+  html.apple-mobile .top .bar>.tabs {
+    -webkit-clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 0 0 100%);
+    transition-property: transform, -webkit-clip-path, clip-path, opacity, visibility;
+    transition-duration: .42s, .42s, .42s, .3s, 0s;
+    transition-delay: 0s, 0s, 0s, 0s, .42s;
+  }
+
+  html.apple-mobile .top .bar>.tabs.open {
+    -webkit-clip-path: inset(0);
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+
+  html.apple-mobile .top .bar>.tabs a {
+    padding-inline: clamp(3px, 1.1vw, 14px);
+  }
+}
+
+@media (max-width: 1100px) and (prefers-reduced-motion: reduce) {
+  html.apple-mobile .top .bar>.tabs {
+    transition: none;
+  }
+}
