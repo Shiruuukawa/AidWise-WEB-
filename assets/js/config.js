@@ -12,7 +12,7 @@ function viewportBottom() {
 function viewportZoomed() {
   return appleMobile && window.visualViewport && Math.abs(window.visualViewport.scale - 1) >= .02;
 }
-const RELEASE_REPO = 'Shiruuukawa/AidWise-First-Aid-Guide-Mobile-Application-';
+const RELEASE_REPO = 'Shiruuukawa/AidWise';
 const RELEASE_URL = `https://github.com/${RELEASE_REPO}/releases/latest`;
 const RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`;
 const IMG = {

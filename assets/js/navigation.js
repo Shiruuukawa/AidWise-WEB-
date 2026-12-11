@@ -24,7 +24,7 @@ let menuCloseTimer = 0;
 const MENU_AUTO_CLOSE_DELAY = 15000;
 const desktopIsland = matchMedia('(min-width: 1101px)');
 function syncHeaderDownload() {
-  $('#headerDownload').hidden = !desktopIsland.matches;
+  $('#headerDownload').hidden = !desktopIsland.matches || document.body.dataset.tab === 'download';
 }
 function syncDesktopIsland() {
   const header = $('.top');

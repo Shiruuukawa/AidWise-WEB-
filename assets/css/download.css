@@ -66,3 +66,92 @@
     font-weight: 700;
     font-size: 15px
 }
+.download-actions {
+    align-items: flex-start;
+}
+
+.download-button-wrap {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+}
+
+.download-button-wrap > .btn {
+    position: relative;
+    z-index: 2;
+}
+
+.download-notch {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 50%;
+    z-index: 1;
+    padding: 9px 13px 7px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 0 0 16px 16px;
+    background: #09090b;
+    color: #fff;
+    font: 500 12px/1.2 var(--sans);
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .38);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -13px) scale(.94);
+    transition: opacity .2s ease, transform .32s var(--ease), visibility .32s;
+    pointer-events: none;
+}
+
+.download-button-wrap:focus-within .download-notch {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #v-download .download-actions {
+        padding-bottom: 26px;
+    }
+
+    .download-button-wrap:hover .download-notch {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .download-button-wrap:focus-within .download-notch {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .download-button-wrap > .btn:focus-visible + .download-notch {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+#v-download .architecture-note {
+    margin-bottom: 0;
+}
+
+#v-download .architecture-note + .fine {
+    margin-top: 8px;
+}
+
+.architecture-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.architecture-note a:hover {
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .download-notch {
+        transition: none;
+    }
+}

@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://shiruuukawa.github.io/AidWise-WEB-/">Official Website</a> •
-  <a href="https://github.com/Shiruuukawa/AidWise">Download for Android</a>
+  <a href="https://github.com/Shiruuukawa/AidWise/releases/latest">Download for Android</a>
 </p>
 
 ---
